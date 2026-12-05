@@ -43,6 +43,15 @@ export const TOOLS = ['Tailwind', 'Docker', 'Vercel', 'Firecrawl', 'Chromium', '
 // ── Projects ──────────────────────────────────────────────────────────────────
 export const PROJECTS = [
   {
+    title: 'Hark',
+    stat: '7 sources · urgency 1 to 5 on every lead · every lead quotes the buyer\'s own words · MCP + API',
+    desc: 'Founders find buyers by scrolling Reddit and Hacker News all day, and most of what they read is noise. Hark watches Reddit, Hacker News, dev.to, Indie Hackers, X, LinkedIn and your RSS feeds, narrows thousands of posts to the few where someone is asking for what you sell, and ranks each by how soon they need an answer. A lead is only kept if Hark can quote the person\'s exact words. It never posts or writes replies for you, so nothing risks your account. Ships with an MCP server and API so Claude can query your leads directly.',
+    images: ['/portfolio-images/img/hark1.jpg'],
+    live: 'https://usehark.vercel.app',
+    closedSource: true,
+    tags: ['Go', 'Next.js', 'TypeScript', 'PostgreSQL', 'Mistral'],
+  },
+  {
     title: 'Quorel',
     stat: '10 signups · 4 live datasets · 844+ records · 300+ API calls served',
     desc: 'Gives your AI agent a live, versioned view of any website. Describe the fields you want in plain English, Quorel extracts them nightly and keeps every past version permanently queryable. Every dataset ships with an MCP server, so Claude or any MCP-compatible agent can query it, catch what changed since last week, and even fix bad rows itself, publishing the correction as a new, reversible version.',

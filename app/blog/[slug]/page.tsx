@@ -123,6 +123,8 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
           margin: 0 0 24px; padding: 4px 0 4px 24px;
           color: var(--cream-dim); font-style: italic;
         }
+        .prose img { display: block; max-width: 100%; height: auto; margin: 8px 0 12px; border: 1px solid var(--border-md); }
+        .prose img + em { display: block; font-size: 12px; font-family: 'DM Mono', monospace; color: var(--cream-xs); margin: 0 0 28px; font-style: normal; }
         .prose hr {
           border: none; border-top: 1px solid var(--border);
           margin: 48px 0;
