@@ -1,7 +1,11 @@
 import Link from 'next/link';
 import { getAllPosts } from '@/lib/posts';
 
-export const metadata = { title: 'Blog, Raphael Samuel' };
+export const metadata = {
+  title: 'Blog, Raphael Samuel',
+  description: 'Notes on building Hark, Quorel, Gnat and a claytronics simulation, from a self-taught software engineer.',
+  alternates: { canonical: '/blog' },
+};
 
 export default function BlogPage() {
   const posts = getAllPosts();

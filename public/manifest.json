@@ -1,7 +1,7 @@
 {
   "name": "Raphael Samuel",
   "short_name": "var-raphael",
-  "description": "Fullstack developer portfolio",
+  "description": "Software engineer building AI agent tooling and data infrastructure",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#000000",
@@ -9,16 +9,22 @@
   "orientation": "portrait",
   "icons": [
     {
-      "src": "/portfolio-images/img/avatar.jpg",
+      "src": "/icon-192.png",
       "sizes": "192x192",
-      "type": "image/jpeg",
-      "purpose": "any maskable"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
-      "src": "/portfolio-images/img/avatar.jpg",
+      "src": "/icon-512.png",
       "sizes": "512x512",
-      "type": "image/jpeg",
-      "purpose": "any maskable"
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }

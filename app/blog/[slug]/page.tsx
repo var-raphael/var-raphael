@@ -10,7 +10,20 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const post = await getPostBySlug(slug).catch(() => null);
   if (!post) return {};
-  return { title: `${post.title}, Raphael Samuel` };
+  return {
+    title: `${post.title}, Raphael Samuel`,
+    description: post.excerpt,
+    alternates: { canonical: `/blog/${slug}` },
+    openGraph: {
+      title: post.title,
+      description: post.excerpt,
+      type: 'article',
+      publishedTime: post.date,
+      url: `/blog/${slug}`,
+      authors: ['Raphael Samuel'],
+    },
+    twitter: { card: 'summary', title: post.title, description: post.excerpt },
+  };
 }
 
 export default async function PostPage({ params }: { params: Promise<{ slug: string }> }) {

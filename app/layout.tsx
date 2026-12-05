@@ -6,6 +6,22 @@ import { Analytics } from "@vercel/analytics/next";
 const SITE_URL = "https://var-raphael.vercel.app";
 const OG_IMAGE = "/portfolio-images/img/og-image.jpg"; // 1200x630 recommended, drop your file at this path
 
+const PERSON_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Raphael Samuel",
+  url: SITE_URL,
+  image: `${SITE_URL}/portfolio-images/img/avatar.jpg`,
+  jobTitle: "Software Engineer",
+  description: "Software engineer building AI agent tooling and data infrastructure end to end.",
+  knowsAbout: ["AI agent tooling", "Data infrastructure", "Go", "Python", "TypeScript", "Next.js", "PostgreSQL"],
+  sameAs: [
+    "https://github.com/var-raphael",
+    "https://www.linkedin.com/in/samuel-raphael-7679313a2",
+    "https://x.com/PhantomDev001",
+  ],
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: "Raphael Samuel, Software Engineer",
@@ -13,9 +29,11 @@ export const metadata: Metadata = {
   keywords: ["Software Engineer", "AI Agent Tooling", "Data Infrastructure", "Next.js", "TypeScript", "Go", "Python", "PostgreSQL", "MySQL"],
   authors: [{ name: "Raphael Samuel", url: "https://github.com/var-raphael" }],
   manifest: "/manifest.json",
-  icons: {
-    icon: "/portfolio-images/img/avatar.jpg",
-    apple: "/portfolio-images/img/avatar.jpg",
+  alternates: { canonical: "/" },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
   },
   openGraph: {
     title: "Raphael Samuel, Software Engineer",
@@ -52,7 +70,10 @@ export default function RootLayout({
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
         <meta name="apple-mobile-web-app-title" content="Raphael Samuel" />
-        <link rel="apple-touch-icon" href="/portfolio-images/img/avatar.jpg" />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(PERSON_JSON_LD) }}
+        />
       </head>
       <body>
         {children}
