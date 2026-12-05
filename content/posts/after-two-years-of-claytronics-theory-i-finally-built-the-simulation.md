@@ -9,6 +9,8 @@ For two years I've been working on one idea: what if a 3D object could be built 
 
 I code entirely on my phone, so everything here runs in Termux.
 
+*Updated 2026-12-05: added screenshots, and notes on how I chose the bead shape, the bead size and the lattice.*
+
 ## The idea
 
 The beads are deliberately dumb. Each one has a magnetic shell, a way to report where it is, and a light. All the intelligence lives in a smart array underneath them.
@@ -25,11 +27,49 @@ The array never acts on where it thinks a bead is. It only acts on what the bead
 
 A small Python script takes a GLB file and turns it into voxels. The mango I tested with became 76,419 beads at 0.5mm, hollow and about two beads thick, with colours sampled from the model's texture. It also checks the result is one connected piece, so nothing floats.
 
+![The voxelizer running in Termux on the mango model](/portfolio-images/blog/claytronics-voxelizer-run.jpg)
+*The voxelizer in Termux, run with the size set to 60mm, 0.5mm beads and a shell two beads thick. It scans the model in 121 slices and reports 83,410 voxels. This is the earlier fcc run, before I moved to bcc.*
+
+To look at the output I use a small browser viewer. It loads the voxel file and draws every bead in its sampled colour, with a slider to peel the shape back layer by layer. It shows the voxel file only. The simulation isn't connected to it yet.
+
+![The mango as 76,419 beads in the bead viewer](/portfolio-images/blog/claytronics-mango-bcc-1.jpg)
+*The mango at 0.5mm on the bcc lattice: 76,419 beads.*
+
+![The same 76,419 bead mango from another angle](/portfolio-images/blog/claytronics-mango-bcc-2.jpg)
+*The same mango from another angle, where the lattice shows up as rows across the surface.*
+
 ## The bead shape
 
-I started with spheres, then switched to the truncated octahedron: eight hexagonal faces and six square ones. It fills space with no gaps, it sits naturally on a body-centred cubic lattice, and every bead touches 14 neighbours. The lattice is simple to write down: integer coordinates that are all even or all odd.
+I went through three shapes.
+
+1. **Spheres.** The first idea, and the first thing I dropped. Two spheres touch at a tiny face, and I didn't think that was enough to hold a shape together.
+2. **A hexagonal icosahedron on an fcc lattice.** More contact, but it left gaps, and the surface didn't come out smooth enough.
+3. **The truncated octahedron on a bcc lattice.** I found it by reading up on space-filling shapes. It has eight hexagonal faces and six square ones, it fills space with no gaps, it sits naturally on a body-centred cubic lattice, and every bead touches 14 neighbours. The lattice is simple to write down: integer coordinates that are all even or all odd.
 
 I made one bead in that shape and rolled it on a flat surface. It rolled well and had good grip. That is the only physical test so far. Rolling over other beads is still untested.
+
+## Choosing the bead size
+
+I started with 5.5mm beads. At 703 beads the mango came out as a blob.
+
+![The mango as 703 beads of 5.5mm](/portfolio-images/blog/claytronics-size-5-5mm-fcc.jpg)
+*5.5mm beads, fcc: 703 beads. A blob.*
+
+At 1mm it was 20,852 beads and much better, and that made me think smaller was simply better.
+
+![The mango as 20,852 beads of 1mm](/portfolio-images/blog/claytronics-size-1mm-fcc.jpg)
+*1mm beads, fcc: 20,852 beads. You can see the mango.*
+
+So I went to 0.5mm, and the surface, the colour gradients and the dark spot near the base all came through.
+
+![The mango as 83,410 beads of 0.5mm](/portfolio-images/blog/claytronics-size-0-5mm-fcc.jpg)
+*0.5mm beads, fcc: 83,410 beads.*
+
+The count behaves in a way I should have expected. The mango is a hollow shell two beads thick, so halving the bead size roughly quadruples the count, where a solid would multiply it by eight. From 1mm to 0.5mm it went from 20,852 to 83,410, almost exactly four times as many. Every halving also means four times as many beads for the array to plan around.
+
+Moving from the fcc run to the bcc lattice, the same mango at 0.5mm came out as 76,419 beads instead of 83,410.
+
+Based on my research, I think a 0.5mm shell with very minimal electronics is possible to fabricate. That is a conclusion from reading, not from building: the only physical test so far is the single bead I rolled. I'm also not locked into 0.5mm for the hardware. The range I'm working in is 0.5mm to 1mm.
 
 ## Step two: the crawl, in Go
 
@@ -60,7 +100,7 @@ What did break was something else: a bead docking early on a tile that another b
 
 ## What this is and isn't
 
-It's a logic simulation. It decides routes and handles failures, but it has no real physics engine behind it. A tumble is a dice roll, not a simulated bead. I'm not claiming anything about the material, and I know people have worked on this for a long time: Carnegie Mellon's claytronics, the 3D Catoms from FEMTO-ST, and MIT's M-Blocks. What I'm exploring is the approach: dumb beads, a smart array, and a strict report-and-correct loop. I want to see how far it goes.
+It's a logic simulation. It decides routes and handles failures, but it has no real physics engine behind it. A tumble is a dice roll, not a simulated bead. The bead shape, size and lattice choices come from reading and from the voxelizer's output, not from physical experiments, apart from the one bead I rolled. I'm not claiming anything about the material, and I know people have worked on this for a long time: Carnegie Mellon's claytronics, the 3D Catoms from FEMTO-ST, and MIT's M-Blocks. What I'm exploring is the approach: dumb beads, a smart array, and a strict report-and-correct loop. I want to see how far it goes.
 
 ## What's next
 
